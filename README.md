@@ -2,8 +2,8 @@
 
 ## Web demo — Clef-flash migration
 
-**[Live demo](https://jev-slop-detector.vercel.app/)** — Cloudflare credentials
-must be configured before live scoring is available.
+**[Live demo](https://jev-slop-detector.vercel.app/)** — powered by Cloudflare
+Clef-flash. Paste a post or try either sample; no extension installation needed.
 
 The browser demo in `web/` uses Cloudflare's **Clef-flash** System One decision
 model through `api/classify.mjs`. The original Chrome extension below remains
