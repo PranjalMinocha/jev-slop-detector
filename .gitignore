@@ -1,5 +1,4 @@
-.brave-live-profile/
-.brave-e2e-profile/
+.vercel/
+.env*
+!.env.example
 node_modules/
-.env
-.DS_Store

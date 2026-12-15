@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slop Detector — Project Demo</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <header><h1>Slop Detector</h1><p>A web demo of the Jev Slop Detector extension, now using <strong>Clef-flash</strong>.</p><p>Explore generic wording, hype, engagement bait and formulaic storytelling. This is an experimental writing-style judgment, <strong>not an AI authorship detector</strong>.</p></header>
+  <section aria-labelledby="input-title"><h2 id="input-title">Try a post</h2><div class="samples"><button type="button" data-sample="specific">Concrete update</button><button type="button" data-sample="formula">Formulaic post</button></div>
+  <form id="form"><label for="post">Post text</label><textarea id="post" minlength="20" maxlength="6000" rows="9" required></textarea><p class="muted">Text you submit is sent to Cloudflare for scoring. This demo does not save your posts. Avoid private information.</p><button id="submit">Score post</button><button type="button" id="cancel" hidden>Cancel</button></form><p id="status" role="status">Checking model connection…</p></section>
+  <section id="result" hidden aria-labelledby="result-title"><h2 id="result-title">Writing-style score</h2><article id="card"><p id="preview"></p><div id="warning" hidden><strong id="warning-score"></strong><p id="warning-reason"></p><button id="reveal" type="button">Show post anyway</button></div></article><p><strong id="score"></strong></p><p id="reason"></p><p class="muted">Clef-flash · same six-level rubric as the original extension. Scores are subjective; they are not probabilities that a post was written by AI.</p></section>
+  <footer><a href="https://github.com/PranjalMinocha/jev-slop-detector">Source code &amp; Chrome extension instructions</a><p>The original extension uses your LinkedIn feed; this web demo evaluates only the text you submit. No LinkedIn login required.</p></footer>
+</main><script type="module" src="app.js"></script>
+</body></html>

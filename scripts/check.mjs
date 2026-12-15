@@ -11,7 +11,10 @@ const scripts = [
   "src/classifier.js",
   "src/content.js",
   "src/linkedin-dom.js",
-  "src/popup.js"
+  "src/popup.js",
+  "web/app.js",
+  "lib/clef.mjs",
+  "api/classify.mjs"
 ];
 
 for (const script of scripts) {

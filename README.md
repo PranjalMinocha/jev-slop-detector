@@ -1,5 +1,39 @@
 # Jev Slop Detector
 
+## Web demo — Clef-flash migration
+
+The browser demo in `web/` uses Cloudflare's **Clef-flash** System One decision
+model through `api/classify.mjs`. The original Chrome extension below remains
+unchanged and still supports Jev or explicitly labeled mock mode. The web demo
+uses the original six-level scoring rubric and warning appearance, without
+requiring LinkedIn access or an extension install. It never substitutes mock
+scores when the live model fails.
+
+Deploy the repository to Vercel using the included `vercel.json`. Add these
+**server-side** environment variables, then redeploy:
+
+- `CLOUDFLARE_ACCOUNT_ID`: your 32-character Cloudflare account ID.
+- `CLOUDFLARE_API_TOKEN`: an API token scoped to that account with Workers AI
+  permission. Never put this token in browser JavaScript or commit it.
+
+The API calls `@cf/cloudflare/clef-flash` using the Cloudflare REST API. The
+Cloudflare Workers AI Free plan currently includes 10,000 neurons per day,
+shared across account usage; this is compute, not a request count. Stay on the
+Free plan to stop at its allocation rather than incur paid overages. See
+[Cloudflare pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+
+Submitted text goes to Cloudflare; the application does not persist posts or
+model responses. Inputs are limited to 6,000 characters, calls have a 20-second
+server deadline, and the page supports cancellation with a 25-second deadline.
+The backend applies a best-effort per-instance limit of six requests per IP per
+minute. This is not a distributed abuse-prevention system. Provider quota errors
+are shown explicitly. Scores judge writing traits, not authorship, and have not
+been calibrated against a labeled evaluation dataset.
+
+The demo deliberately keeps the original repository name and extension source.
+The web page identifies the replacement model rather than attributing its
+decisions to Jev.
+
 Jev Slop Detector is a Chrome Manifest V3 extension that adds an experimental
 "SLOP" score to visible LinkedIn feed posts. It is an opinionated signal, not a
 claim that a post was written by AI.
